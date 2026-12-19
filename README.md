@@ -6,7 +6,7 @@ Preflight scans one repository with deterministic tools, asks a real model to ju
 
 Built for **Cortensor Hackathon #5** (DoraHacks 2418). Runtime: `openminion==0.1.27`, Python 3.12.
 
-- Demo video: `docs/demo.mp4` (2 min 40 s)
+- Demo video: [`docs/demo.mp4`](docs/demo.mp4) (2 min 42 s, 1280x720, recorded run)
 - Sample report: [`examples/sample-report.md`](examples/sample-report.md)
 - Building blocks tested: [`BUILDING_BLOCKS_TESTED.md`](BUILDING_BLOCKS_TESTED.md)
 - Product feedback: [`WHAT_WE_LEARNED.md`](WHAT_WE_LEARNED.md)
@@ -129,7 +129,7 @@ scripts/
 tests/
   test_preflight.py     5 unit tests for checks, schema coercion and report
 docs/
-  demo.mp4              demo video (1-5 min)
+  demo.mp4              demo video (2 min 42 s)
 ```
 
 ## Tests

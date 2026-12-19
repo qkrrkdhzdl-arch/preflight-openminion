@@ -9,6 +9,8 @@ Recorded run used for the quotes: `python -m preflight examples/sample-submissio
 - result: verdict `not_ready`, score 40/100, 9 criteria, 3 top fixes
 - turn stats: 70,298 ms, 39,658 tokens, 8 LLM calls, 4 tool calls (analysis turn)
 
+The demo video (`docs/demo.mp4`) shows a second recorded run (`--session preflight-video`): attempts 1 and 2 ended with the closure-gate error and were retried automatically, attempt 3 returned the review (verdict `not_ready`, score 47/100), and the write turn printed the approval request `write_report (call_WhvvlcEMvBse21RrkjN1XJqf)`, wrote the report, and printed `session: preflight-video-retry2`, `44,821 tokens`, `9 LLM calls`, `4 tool calls`, `75,523 ms`, `attempts: 3`.
+
 ## Used and what worked
 
 ### Agent execution

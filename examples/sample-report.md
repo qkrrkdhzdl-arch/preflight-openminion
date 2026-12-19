@@ -1,36 +1,36 @@
 # Preflight report: examples/sample-submission
 
-**Verdict:** not_ready  ·  **Score:** 40/100
+**Verdict:** not_ready  ·  **Score:** 47/100
 
-Four criteria pass and five fail. Submission blockers include a detected hard-coded secret, missing .gitignore and license, insufficient verification documentation, no demo video, and missing actionable product feedback.
+The submission includes setup instructions, an entrypoint, and pinned OpenMinion 0.1 SDK usage. Four criteria fail and verification is only partially documented.
 
 ## Rubric
 
 | Criterion | Status | Evidence |
 |---|---|---|
-| `readme_setup_and_run` | PASS | README.md includes virtual-environment setup, dependency installation, the sample run command, and an OpenMinion workflow explanation covering the tool and reused session. |
+| `readme_setup_and_run` | PASS | README.md includes virtual environment setup, dependency installation, the command python main.py samples/links.txt, and an explanation of the Agent, read_links tool, and reused session. |
 | `license` | FAIL | No license file is present. |
-| `secrets_and_gitignore` | FAIL | The scanner flags an assigned secret in main.py at line 8; the file read shows a redacted API_KEY assignment. .gitignore is missing. |
-| `tests` | FAIL | No automated tests were found. BUILDING_BLOCKS_TESTED.md records feature trials and a retry, but does not clearly describe how correct digest behavior was verified. |
-| `working_example` | PASS | main.py provides an entrypoint using Agent and read_links, with samples/links.txt as its default input. README.md documents the invocation; execution was not verified. |
-| `demo_video` | FAIL | No demo video links or video files were found; a 1–5 minute demo is missing. |
-| `building_blocks_tested` | PASS | BUILDING_BLOCKS_TESTED.md describes Agent execution, a READ_ONLY tool, session reuse, removal of structured output after unwanted prefixes, and a closure-gate failure followed by a retry. |
-| `what_we_learned` | FAIL | A WHAT WE LEARNED note is missing. BUILDING_BLOCKS_TESTED.md reports structured-output and closure-gate problems but provides no concrete, actionable product recommendations. |
+| `secrets_and_gitignore` | FAIL | The scan flagged an assigned secret in main.py at line 8; the file read confirms an API_KEY assignment with its value redacted. No .gitignore is present. |
+| `tests` | WARN | No automated tests exist. BUILDING_BLOCKS_TESTED.md records component trials and a retry, but provides no reproducible verification procedure or expected results. |
+| `working_example` | PASS | main.py includes a main entrypoint, reads samples/links.txt by default, invokes Agent.run, and prints result.text. README.md provides the run command. |
+| `demo_video` | FAIL | No demo video links or video files were found. |
+| `building_blocks_tested` | PASS | BUILDING_BLOCKS_TESTED.md documents Agent execution, the READ_ONLY read_links tool, session reuse, removal of output_type after unwanted prefixes, and a closure gate failure followed by a retry. |
+| `what_we_learned` | FAIL | No WHAT WE LEARNED note is present. BUILDING_BLOCKS_TESTED.md records output_type and closure gate problems but does not provide actionable product recommendations. |
 | `openminion_sdk_usage` | PASS | main.py imports Agent and tool from openminion and uses both. requirements.txt pins openminion==0.1.20. |
 
 ## Top fixes
 
-1. Remove the hard-coded API_KEY, revoke or rotate it if genuine, load credentials from the environment, and add .gitignore coverage for .env files.
-2. Add a license and automated tests or a reproducible verification procedure with expected results for the sample digest.
-3. Reference a 1–5 minute demo video and add WHAT WE LEARNED feedback with actionable recommendations for structured-output prefixes and closure-gate failures.
+1. Remove the hard-coded API_KEY assignment, rotate any real exposed credential, load credentials from the environment, and add .gitignore coverage for .env files.
+2. Add a license file and a WHAT WE LEARNED note with actionable recommendations addressing structured-output prefixes and closure gate failures.
+3. Reference a 1–5 minute demo video and add automated tests or reproducible verification steps with expected results.
 
 ## OpenMinion SDK usage
 
-Static inspection confirms OpenMinion 0.1.20 usage through Agent, a READ_ONLY tool, forced tool selection, and session reuse. Runtime compatibility and digest correctness were not tested.
+Static inspection confirms OpenMinion 0.1.20 usage through Agent, @tool, forced_tools, and a persistent session id. Runtime behavior was not verified.
 
 ## Deterministic facts
 
-- Files scanned: 6
+- Files scanned: 5
 - README: README.md
 - License: missing
 - Tests found: 0
@@ -43,12 +43,12 @@ Static inspection confirms OpenMinion 0.1.20 usage through Agent, a READ_ONLY to
 ## Run metadata
 
 - model: gpt-6-astra
-- session_id: preflight-demo3
-- run_id: 62e0c1474076476d93fe9c8ddc260d7c
-- elapsed_ms: 70298
-- llm_calls: 8
+- session_id: preflight-video-retry2
+- run_id: 2fb83d197c8d48bc8e2990b074df25cd
+- elapsed_ms: 75523
+- llm_calls: 9
 - tool_calls: 4
-- tokens: 39658
+- tokens: 44821
 
 ---
 Generated by Preflight — a small OpenMinion 0.1 SDK agent.
