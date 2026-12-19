@@ -7,6 +7,8 @@ Preflight scans one repository with deterministic tools, asks a real model to ju
 Built for **Cortensor Hackathon #5** (DoraHacks 2418). Runtime: `openminion==0.1.27`, Python 3.12.
 
 - Demo video: [`docs/demo.mp4`](docs/demo.mp4) (2 min 42 s, 1280x720, recorded run)
+- DoraHacks Build: https://dorahacks.io/build/55447
+- Submission PR: https://github.com/cortensor/community-projects/pull/282
 - Sample report: [`examples/sample-report.md`](examples/sample-report.md)
 - Building blocks tested: [`BUILDING_BLOCKS_TESTED.md`](BUILDING_BLOCKS_TESTED.md)
 - Product feedback: [`WHAT_WE_LEARNED.md`](WHAT_WE_LEARNED.md)
